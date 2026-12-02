@@ -370,8 +370,10 @@ export function renderDonutChart(containerId, slices, centerTitle, centerValue) 
     const pct = hidden || total <= 0 ? '—' : `${fmtNumber((s.value / total) * 100, 1)}%`;
     return `
     <button class="donut-row legend-item${hidden ? ' is-hidden' : ''}" ${attrs}>
-      <span class="flex-row gap-2"><span class="dot" style="background:${s.color}"></span><span class="legend-label">${escapeHtml(s.label)}</span></span>
-      <span class="tabular-nums"><strong>${fmtEUR(s.value, 0)}</strong> <span class="text-muted">${pct}</span></span>
+      <span class="dot" style="background:${s.color}"></span>
+      <span class="legend-label">${escapeHtml(s.label)}</span>
+      <strong class="donut-value">${fmtEUR(s.value, 0)}</strong>
+      <span class="donut-pct text-muted">${pct}</span>
     </button>`;
   }).join('');
 

@@ -230,7 +230,7 @@ body {
 th.sticky-col, tfoot td.sticky-col { background: var(--surface-alt); }
 /* Phones: keep the sticky first column narrow so the value columns stay visible. */
 @media (max-width: 560px) {
-  .sticky-col { min-width: 96px; max-width: 40vw; white-space: normal; overflow-wrap: anywhere; box-shadow: 1px 0 0 var(--border); }
+  .sticky-col { min-width: 96px; max-width: 40vw; white-space: normal; overflow-wrap: break-word; box-shadow: 1px 0 0 var(--border); }
 }
 
 input, select {
@@ -272,8 +272,19 @@ tr.is-excluded td:not(.col-check) { opacity: 0.45; }
 
 /* Charts */
 .donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.donut-legend { flex: 1; min-width: 200px; }
-.donut-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+/* Legend rows share one grid (subgrid), so value and share line up in
+   right-aligned columns across all rows; only the name wraps. */
+.donut-legend {
+  flex: 1; min-width: 200px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 8px;
+}
+.donut-row {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid;
+  align-items: center; column-gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+}
+.donut-row .legend-label { min-width: 0; overflow-wrap: break-word; }
+.donut-value, .donut-pct { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.donut-pct { min-width: 4.5ch; }
 .donut-row:last-child { border-bottom: 0; }
 .dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
 
@@ -329,7 +340,7 @@ a.btn { text-decoration: none; text-align: center; }
 .legend-item.is-hidden { opacity: 0.45; }
 .legend-item.is-hidden .legend-label { text-decoration: line-through; }
 .legend-item.is-hidden .dot { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--muted); }
-button.donut-row { width: 100%; border-radius: 6px; border: 0; border-bottom: 1px solid var(--border); padding: 5px 4px; text-align: left; }
+button.donut-row { display: grid; width: 100%; border-radius: 6px; border: 0; border-bottom: 1px solid var(--border); padding: 5px 4px; text-align: left; }
 button.donut-row:last-child { border-bottom: 0; }
 
 /* ETF look-through (#54) */
