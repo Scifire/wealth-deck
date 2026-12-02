@@ -1,0 +1,87 @@
+{
+  "years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+  "accounts": [
+    {"id": "fixed_deposit", "name": "Fixed deposit", "category": "unavailable", "values": {"2015": 8000, "2016": 8080, "2017": 8160, "2018": 8240, "2019": 8330, "2020": 0, "2021": 0, "2022": 0, "2023": 10000, "2024": 10350, "2025": 25000}},
+    {"id": "savings_musterbank", "name": "Savings Musterbank", "category": "available", "values": {"2016": 3500, "2017": 8200, "2018": 11900, "2019": 14300, "2020": 9100, "2021": 12400.5, "2022": 11800.2, "2023": 4100.75, "2024": 5300.4, "2025": 7450.9}},
+    {"id": "checking_musterbank", "name": "Checking Musterbank", "category": "available", "values": {"2015": 1200, "2016": 1450, "2017": 1700, "2018": 2350, "2019": 1600, "2020": 2100, "2021": 1850.3, "2022": 3200, "2023": 2950.6, "2024": 4100.25, "2025": 2780.45}},
+    {"id": "brokerage_musterbank", "name": "Brokerage Musterbank", "category": "unavailable", "values": {"2019": 900, "2020": 17368.93, "2021": 18500.06, "2022": 21628.9, "2023": 29300.32, "2024": 32817.21, "2025": 35372.19}},
+    {"id": "p2p_loans", "name": "P2P loans", "category": "unavailable", "values": {"2020": 3000, "2021": 3950.4, "2022": 4720.1, "2023": 5600.85, "2024": 6480.3, "2025": 7310.6}},
+    {"id": "building_savings", "name": "Building savings contract", "category": "unavailable", "values": {"2015": 1200, "2016": 1680, "2017": 2150, "2018": 2640, "2019": 3110, "2020": 1500.4, "2021": 0, "2022": 0, "2023": 0, "2024": 0, "2025": 0}},
+    {"id": "riester_pension", "name": "Riester pension", "category": "unavailable", "values": {"2015": 2400, "2016": 3100, "2017": 3850, "2018": 4300, "2019": 5200, "2020": 5650.2, "2021": 6420.75, "2022": 6010.3, "2023": 6010.3, "2024": 7150.9, "2025": 7480.15}},
+    {"id": "crowd_investing", "name": "Crowd investing", "category": "unavailable", "values": {"2021": 1500, "2022": 1500, "2023": 1500, "2024": 1500, "2025": 1500}},
+    {"id": "savings_lindenbank", "name": "Savings Lindenbank", "category": "available", "values": {"2023": 9500.4, "2024": 18200.75, "2025": 11350.2}},
+    {"id": "brokerage_lindenbank", "name": "Brokerage Lindenbank", "category": "unavailable", "values": {"2025": 249.2}}
+  ],
+  "taxExemptions": [
+    {"bank": "Musterbank", "amount": 600, "year": 2026},
+    {"bank": "Lindenbank", "amount": 400, "year": 2026},
+    {"bank": "Crowd platform", "amount": 0, "year": 2026}
+  ],
+  "brokers": [
+    {"name": "Musterbank", "account": "Brokerage Musterbank"},
+    {"name": "Lindenbank", "account": "Brokerage Lindenbank"}
+  ],
+  "holdings": [
+    {"id": "world_etf", "name": "MSCI World ETF", "wkn": "DEMO01", "type": "ETF", "defaultSavingsPlan": 100, "broker": "Musterbank", "active": true, "note": ""},
+    {"id": "tech_etf", "name": "Technology ETF", "wkn": "DEMO02", "type": "ETF", "defaultSavingsPlan": 100, "broker": "Musterbank", "active": true, "note": ""},
+    {"id": "clean_energy_etf", "name": "Clean Energy ETF", "wkn": "DEMO03", "type": "ETF", "defaultSavingsPlan": 0, "broker": "Musterbank", "active": false, "note": "Sold 07/2026"},
+    {"id": "water_etf", "name": "Water ETF", "wkn": "DEMO04", "type": "ETF", "defaultSavingsPlan": 0, "broker": "Musterbank", "active": true, "note": ""},
+    {"id": "sample_stock", "name": "Example Corp", "wkn": "DEMO05", "type": "Stock", "defaultSavingsPlan": 0, "broker": "Musterbank", "active": true, "note": ""},
+    {"id": "esg_etf", "name": "Sustainability ETF", "wkn": "DEMO06", "type": "ETF", "defaultSavingsPlan": 50, "broker": "Lindenbank", "active": true, "note": ""},
+    {"id": "money_market", "name": "Money Market ETF", "wkn": "DEMO07", "type": "ETF", "defaultSavingsPlan": 0, "broker": "Musterbank", "active": true, "note": ""},
+    {"id": "europe_etf", "name": "Europe ETF", "wkn": "DEMO08", "type": "ETF", "defaultSavingsPlan": 100, "broker": "Musterbank", "active": true, "note": ""}
+  ],
+  "monthly": {
+    "2026": {
+      "world_etf": {"startInv": 7350, "values": [7366.22, 7217.11, 7686.69, 7532.76, 7398.65, 7061.83, 7029.36, 7193.12, 7130.34, 7262.23, null, null], "contributions": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 0, 0]},
+      "tech_etf": {"startInv": 7800, "values": [9789.12, 10494.45, 10157.77, 11051.05, 11902.71, 11403.34, 11316.5, 10919.83, 11483.46, 11931.09, null, null], "contributions": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 0, 0]},
+      "clean_energy_etf": {"startInv": 6800, "values": [9982.68, 10199.38, 9751.51, 9883.22, 9573.84, 10299.96, 0, 0, 0, 0, null, null], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "water_etf": {"startInv": 3700, "values": [6024.37, 5998.34, 5881.0, 5812.85, 6116.77, 5965.91, 6227.77, 6335.14, 6655.09, 6930.82, null, null], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "sample_stock": {"startInv": 600, "values": [457.93, 380.29, 371.97, 434.69, 538.93, 530.84, 499.19, 480.7, 502.9, 427.01, null, null], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "esg_etf": {"startInv": 250, "values": [306.34, 364.72, 429.77, 499.84, 551.32, 589.59, 643.9, 700.77, 774.74, 861.57, null, null], "contributions": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 0, 0]},
+      "money_market": {"startInv": 2000, "values": [5512.53, 5525.95, 5545.38, 5549.43, 5562.24, 5574.31, 11615.62, 11650.84, 11661.68, 11698.32, null, null], "contributions": [3500, 0, 0, 0, 0, 0, 6000, 0, 0, 0, 0, 0]},
+      "europe_etf": {"startInv": 100, "values": [204.31, 304.6, 383.23, 489.66, 586.22, 682.24, 813.73, 939.82, 1033.23, 1107.19, null, null], "contributions": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 0, 0]}
+    },
+    "2025": {
+      "world_etf": {"startInv": 6150, "values": [6608.71, 6661.67, 6987.67, 6822.3, 6544.73, 6513.06, 6433.25, 6862.5, 6872.7, 7164.41, 7003.96, 7265.81], "contributions": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]},
+      "tech_etf": {"startInv": 6600, "values": [9243.1, 9481.51, 9784.59, 8939.46, 9132.8, 9346.11, 9251.71, 9883.57, 10348.24, 10234.06, 10030.18, 9709.12], "contributions": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]},
+      "clean_energy_etf": {"startInv": 6800, "values": [9864.91, 10260.64, 9920.65, 9907.59, 10024.02, 10844.66, 10014.51, 9378.06, 9595.92, 9426.54, 9460.23, 10010.65], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "water_etf": {"startInv": 3700, "values": [6239.74, 6428.1, 6235.71, 5739.04, 5606.62, 5393.67, 5263.48, 5550.11, 5616.02, 5833.98, 5878.35, 5903.99], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "sample_stock": {"startInv": 600, "values": [483.8, 512.57, 460.3, 508.38, 461.42, 405.26, 405.67, 376.06, 411.47, 353.15, 322.18, 380.74], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "esg_etf": {"startInv": 0, "values": [null, null, null, null, null, null, null, 50.15, 99.32, 148.36, 200.31, 249.2], "contributions": [0, 0, 0, 0, 0, 0, 0, 50, 50, 50, 50, 50]},
+      "money_market": {"startInv": 0, "values": [null, null, null, null, null, null, null, null, null, null, 1996.03, 2002.14], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000, 0]},
+      "europe_etf": {"startInv": 0, "values": [null, null, null, null, null, null, null, null, null, null, null, 99.74], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100]}
+    },
+    "2024": {
+      "world_etf": {"startInv": 5400, "values": [5354.07, 5317.39, 5410.68, 5265.1, 5596.24, 5599.03, 6050.87, 5863.08, 5869.71, 5795.21, 6299.7, 6500.41], "contributions": [50, 50, 50, 50, 50, 50, 50, 50, 50, 100, 100, 100]},
+      "tech_etf": {"startInv": 5400, "values": [8076.27, 7704.95, 7565.55, 8552.66, 8415.02, 8088.47, 8487.1, 9102.94, 8387.67, 8639.44, 9079.98, 9235.16], "contributions": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100]},
+      "clean_energy_etf": {"startInv": 6800, "values": [10498.0, 11193.83, 10200.46, 9963.31, 10073.73, 10350.51, 9926.58, 9270.37, 8382.68, 8528.1, 9464.84, 10329.13], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "water_etf": {"startInv": 3700, "values": [5052.71, 5064.63, 5109.28, 5391.24, 5364.9, 5296.14, 5340.8, 5665.17, 5741.61, 5829.68, 6043.23, 6170.78], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "sample_stock": {"startInv": 0, "values": [null, null, 599.93, 666.96, 642.27, 652.01, 731.79, 723.49, 702.42, 641.98, 745.97, 581.73], "contributions": [0, 0, 600, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+    },
+    "2023": {
+      "world_etf": {"startInv": 4800, "values": [4299.29, 4500.39, 4706.13, 4637.06, 4784.32, 5105.56, 5081.36, 4896.57, 5279.84, 5284.95, 5153.2, 5270.43], "contributions": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]},
+      "tech_etf": {"startInv": 4800, "values": [5747.15, 5825.92, 5956.1, 6296.0, 6243.06, 6026.21, 7024.09, 7225.9, 7798.46, 7955.23, 8569.76, 8423.74], "contributions": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]},
+      "clean_energy_etf": {"startInv": 6800, "values": [7364.16, 8328.45, 9454.09, 9873.58, 9633.47, 8825.09, 9450.84, 8963.99, 9178.76, 9291.27, 10159.72, 10671.63], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "water_etf": {"startInv": 3700, "values": [4832.85, 5007.81, 5056.97, 5047.12, 4970.71, 5188.11, 5186.56, 4975.13, 5034.87, 5037.7, 5067.41, 4934.52], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+    },
+    "2022": {
+      "world_etf": {"startInv": 4800, "values": [4460.56, 4590.65, 4682.26, 4432.47, 4432.98, 4448.62, 4654.36, 4934.24, 4753.37, 4517.06, 4497.16, 4187.44], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "tech_etf": {"startInv": 4200, "values": [4523.07, 4698.39, 4494.34, 4540.78, 4852.55, 5101.42, 5523.66, 5796.67, 5298.72, 5376.46, 5392.36, 5424.34], "contributions": [50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50]},
+      "clean_energy_etf": {"startInv": 5300, "values": [4846.33, 6212.29, 6450.64, 6762.84, 6515.79, 6550.74, 6951.05, 6836.33, 6739.37, 6404.16, 6914.37, 7432.29], "contributions": [0, 1500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "water_etf": {"startInv": 3700, "values": [4247.24, 4309.69, 4389.4, 4406.7, 4402.53, 4390.18, 4208.85, 4174.11, 4123.64, 4366.27, 4567.71, 4584.83], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+    },
+    "2021": {
+      "world_etf": {"startInv": 4800, "values": [5184.96, 5122.49, 4973.39, 5153.94, 5158.74, 5102.47, 4668.9, 4735.1, 4682.9, 4727.62, 4766.74, 4671.55], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "tech_etf": {"startInv": 4000, "values": [4477.1, 4487.87, 4374.19, 4536.86, 4536.89, 4257.05, 4242.04, 3885.03, 4138.2, 4069.97, 3857.08, 4383.81], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 50, 50, 50, 50]},
+      "clean_energy_etf": {"startInv": 3800, "values": [3649.97, 5445.53, 5657.51, 5052.98, 5016.07, 5240.32, 4834.51, 4949.83, 4964.24, 4687.72, 5191.84, 4903.1], "contributions": [0, 1500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "water_etf": {"startInv": 3600, "values": [3834.78, 3941.42, 4000.96, 4016.17, 4181.34, 4140.48, 4146.18, 4187.51, 4303.45, 4470.05, 4582.99, 4541.6], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 100, 0]}
+    },
+    "2020": {
+      "world_etf": {"startInv": 0, "values": [null, null, null, null, null, null, 4797.8, 4715.83, 4915.04, 4811.62, 5136.98, 4891.34], "contributions": [0, 0, 0, 0, 0, 0, 4800, 0, 0, 0, 0, 0]},
+      "tech_etf": {"startInv": 0, "values": [null, 3990.83, 4188.63, 3947.74, 3752.0, 3795.51, 4050.76, 4283.06, 4427.74, 4468.11, 4748.9, 4993.13], "contributions": [0, 4000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
+      "clean_energy_etf": {"startInv": 0, "values": [null, null, null, null, null, null, null, null, 1994.58, 1904.43, 1977.82, 3832.53], "contributions": [0, 0, 0, 0, 0, 0, 0, 0, 2000, 0, 0, 1800]},
+      "water_etf": {"startInv": 0, "values": [null, 3569.83, 3737.31, 3645.08, 3657.05, 3566.14, 3717.17, 3573.36, 3590.98, 3713.38, 3739.82, 3651.93], "contributions": [0, 3600, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+    }
+  }
+}

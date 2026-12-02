@@ -1,0 +1,31 @@
+{
+  "name": "wealth-deck",
+  "version": "0.0.1",
+  "description": "Self-hosted multi-user net worth and ETF portfolio tracker",
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src public tests"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "openid-client": "^6.8.9",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.1"
+  }
+}

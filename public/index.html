@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wealth Deck</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Auth Screen (shown when logged out) -->
+    <div id="auth-view" class="auth-wrapper hidden">
+      <div class="auth-card card">
+        <div class="brand-row">
+          <div class="brand-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="title-lg">Wealth Deck</h1>
+            <p class="text-muted text-xs" id="auth-subtitle"></p>
+          </div>
+          <select class="language-select input-sm" id="auth-language-select" data-i18n-aria-label="common.language"></select>
+        </div>
+
+        <div id="auth-error" class="alert-error hidden" role="alert"></div>
+
+        <div id="auth-oidc" class="form-stack hidden">
+          <a class="btn btn-primary w-full" id="auth-oidc-btn" href="/api/auth/oidc/login"></a>
+          <div class="auth-divider" id="auth-oidc-divider"><span data-i18n="auth.or"></span></div>
+        </div>
+
+        <div class="auth-tabs" id="auth-tabs">
+          <button type="button" class="tab-btn active" data-auth-mode="login" data-i18n="auth.login"></button>
+          <button type="button" class="tab-btn" data-auth-mode="register" id="auth-tab-register" data-i18n="auth.register"></button>
+        </div>
+
+        <form id="auth-form" class="form-stack">
+          <label class="field">
+            <span id="auth-user-label"></span>
+            <input type="text" id="auth-username" required autocomplete="username" data-i18n-placeholder="auth.usernamePlaceholder" />
+          </label>
+          <label class="field register-only hidden">
+            <span data-i18n="auth.displayName"></span>
+            <input type="text" id="auth-displayname" data-i18n-placeholder="auth.displayNamePlaceholder" />
+          </label>
+          <label class="field register-only hidden">
+            <span data-i18n="auth.emailOptional"></span>
+            <input type="email" id="auth-email" autocomplete="email" placeholder="alex@example.com" />
+          </label>
+          <label class="field">
+            <span data-i18n="auth.password"></span>
+            <input type="password" id="auth-password" required autocomplete="current-password" data-i18n-placeholder="auth.passwordPlaceholder" />
+          </label>
+          <button type="submit" class="btn btn-primary w-full" id="auth-submit-btn"></button>
+        </form>
+
+        <!-- Second login step for accounts with two-factor login (#76) -->
+        <form id="auth-mfa-form" class="form-stack hidden">
+          <p class="text-xs text-muted" data-i18n="mfa.loginSub"></p>
+          <label class="field">
+            <span data-i18n="mfa.code"></span>
+            <input type="text" id="auth-mfa-code" required autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="20" data-i18n-placeholder="mfa.codePlaceholder" />
+          </label>
+          <button type="submit" class="btn btn-primary w-full" data-i18n="mfa.verify"></button>
+          <button type="button" class="btn btn-secondary w-full" id="auth-mfa-cancel" data-i18n="common.cancel"></button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Dashboard (shown when logged in) -->
+    <div id="main-view" class="hidden">
+      <header class="topbar">
+        <div class="brand-row">
+          <div class="brand-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex-row gap-2">
+              <h1 class="title-lg">Wealth Deck</h1>
+              <span class="badge" id="user-badge">User</span>
+            </div>
+            <p class="text-muted text-xs" id="header-subtitle"></p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <nav class="tab-group" role="tablist">
+            <button type="button" data-tab="overview" class="tab-btn active" data-i18n="nav.overview"></button>
+            <button type="button" data-tab="holdings" class="tab-btn" data-i18n="nav.holdings"></button>
+            <button type="button" data-tab="lookthrough" class="tab-btn" data-i18n="nav.lookthrough"></button>
+            <button type="button" data-tab="distributions" class="tab-btn" data-i18n="nav.distributions"></button>
+            <button type="button" data-tab="tax" class="tab-btn" data-i18n="nav.tax"></button>
+            <button type="button" data-tab="performance" class="tab-btn" data-i18n="nav.performance"></button>
+            <button type="button" data-tab="monthly" class="tab-btn" data-i18n="nav.monthly"></button>
+            <button type="button" data-tab="admin" id="nav-admin-btn" class="tab-btn hidden" data-i18n="nav.admin"></button>
+          </nav>
+
+          <button type="button" id="edit-layout-btn" class="btn btn-icon edit-layout-btn hidden" aria-pressed="false" data-i18n-aria-label="layout.edit">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="11" height="7" rx="1.5" /><rect x="17" y="3" width="4" height="7" rx="1.5" />
+              <rect x="3" y="13" width="5" height="8" rx="1.5" /><rect x="11" y="13" width="10" height="8" rx="1.5" />
+            </svg>
+          </button>
+
+          <button type="button" id="open-entry-btn" class="btn btn-primary">
+            <span data-i18n="nav.recordMonth"></span>
+          </button>
+
+          <button type="button" id="open-tools-btn" class="btn btn-secondary" data-i18n-title="nav.dataProfileTitle">
+            <span data-i18n="nav.dataProfile"></span>
+          </button>
+
+          <button type="button" id="theme-toggle-btn" class="btn btn-icon" data-i18n-title="nav.toggleTheme">☾</button>
+
+          <select class="language-select input-sm" id="language-select" data-i18n-aria-label="common.language"></select>
+
+          <button type="button" id="logout-btn" class="btn btn-secondary" data-i18n-title="nav.logoutTitle" data-i18n="nav.logout"></button>
+        </div>
+      </header>
+
+      <main id="view-container" class="stack-lg"></main>
+    </div>
+  </div>
+
+  <!-- Monthly entry modal -->
+  <div id="entry-modal" class="modal-backdrop hidden">
+    <div class="modal-card card">
+      <div class="modal-header">
+        <div>
+          <h2 class="title-md" data-i18n="entry.title"></h2>
+          <p class="text-xs text-muted" data-i18n="entry.subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-icon" data-close-modal="entry-modal" data-i18n-aria-label="common.close">✕</button>
+      </div>
+      <div class="modal-body stack-md">
+        <div class="toolbar-box">
+          <div class="flex-row gap-2">
+            <label class="text-xs text-muted" data-i18n="entry.yearMonth"></label>
+            <select id="entry-year" class="input-sm"></select>
+            <select id="entry-month" class="input-sm"></select>
+          </div>
+          <button type="button" id="prefill-prev-btn" class="link-btn" data-i18n="entry.prefill"></button>
+        </div>
+
+        <div class="stack-xs">
+          <div class="flex-between">
+            <span class="section-label" data-i18n="entry.holdings"></span>
+            <span id="modal-holdings-preview" class="text-xs font-semibold tabular-nums"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="col-check"><input type="checkbox" id="entry-include-all-cb" data-i18n-aria-label="entry.includeAll" data-i18n-title="entry.includeAll" checked /></th>
+                  <th data-i18n="entry.colHolding"></th>
+                  <th class="num" data-i18n="entry.colPrevMonth"></th>
+                  <th class="num" data-i18n="entry.colNewValue"></th>
+                  <th class="num" data-i18n="entry.colContribution"></th>
+                  <th class="num" data-i18n="entry.colMonthlyChange"></th>
+                </tr>
+              </thead>
+              <tbody id="entry-holding-rows"></tbody>
+            </table>
+          </div>
+          <p class="text-xs text-muted"><span data-i18n="entry.savingsPlanHint"></span> <span data-i18n="entry.partialHint"></span> <span data-i18n="entry.saleHint"></span></p>
+          <label class="check-row">
+            <input type="checkbox" id="entry-archive-sold-cb" checked />
+            <span class="text-xs" data-i18n="entry.archiveSold"></span>
+          </label>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <span id="entry-error" class="text-xs text-error"></span>
+        <div class="flex-row gap-2">
+          <button type="button" class="btn btn-secondary" data-close-modal="entry-modal" data-i18n="common.cancel"></button>
+          <button type="button" id="save-entry-btn" class="btn btn-primary" data-i18n="common.save"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data / Import / Export / Profile Modal -->
+  <div id="tools-modal" class="modal-backdrop hidden">
+    <div class="modal-card card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 class="title-md" data-i18n="tools.title"></h2>
+          <p class="text-xs text-muted" data-i18n="tools.subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-icon" data-close-modal="tools-modal" data-i18n-aria-label="common.close">✕</button>
+      </div>
+      <div class="modal-body stack-md">
+        <div class="panel-box stack-sm">
+          <h3 class="title-sm" data-i18n="tools.importExport"></h3>
+          <p class="text-xs text-muted" data-i18n="tools.importExportSub"></p>
+          <div class="flex-wrap gap-2">
+            <button type="button" id="export-json-btn" class="btn btn-secondary" data-i18n="tools.exportJson"></button>
+            <label class="btn btn-secondary cursor-pointer">
+              <span data-i18n="tools.importJson"></span>
+              <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button type="button" id="import-seed-btn" class="btn btn-primary" data-i18n="tools.loadSample"></button>
+          </div>
+        </div>
+
+        <div class="panel-box stack-sm">
+          <h3 class="title-sm" data-i18n="csvImport.heading"></h3>
+          <p class="text-xs text-muted" data-i18n="csvImport.headingSub"></p>
+          <div class="flex-wrap gap-2">
+            <label class="btn btn-secondary cursor-pointer">
+              <span data-i18n="csvImport.chooseFile"></span>
+              <input type="file" id="import-csv-file" accept=".csv,text/csv" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <form id="pw-form" class="panel-box stack-sm">
+          <h3 class="title-sm" data-i18n="tools.changePassword"></h3>
+          <div id="pw-msg" class="text-xs"></div>
+          <input type="password" id="pw-current" data-i18n-placeholder="tools.currentPassword" required />
+          <input type="password" id="pw-new" data-i18n-placeholder="tools.newPassword" required />
+          <button type="submit" class="btn btn-secondary" data-i18n="tools.updatePassword"></button>
+        </form>
+
+        <!-- Two-factor login with an authenticator app (#76) -->
+        <div id="mfa-box" class="panel-box stack-sm">
+          <h3 class="title-sm" data-i18n="mfa.heading"></h3>
+          <p class="text-xs text-muted" data-i18n="mfa.headingSub"></p>
+          <div id="mfa-msg" class="text-xs"></div>
+          <p id="mfa-status" class="text-xs font-semibold"></p>
+
+          <form id="mfa-start-form" class="stack-sm hidden">
+            <input type="password" id="mfa-start-password" data-i18n-placeholder="tools.currentPassword" autocomplete="current-password" required />
+            <button type="submit" class="btn btn-secondary" data-i18n="mfa.setUp"></button>
+          </form>
+
+          <form id="mfa-setup-form" class="stack-sm hidden">
+            <p class="text-xs" data-i18n="mfa.scan"></p>
+            <img id="mfa-qr" class="mfa-qr" alt="" width="200" height="200" />
+            <p class="text-xs text-muted" data-i18n="mfa.manual"></p>
+            <code id="mfa-secret" class="mfa-secret"></code>
+            <input type="text" id="mfa-setup-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" data-i18n-placeholder="mfa.codePlaceholderApp" required />
+            <div class="flex-wrap gap-2">
+              <button type="submit" class="btn btn-primary" data-i18n="mfa.enable"></button>
+              <button type="button" id="mfa-setup-cancel" class="btn btn-secondary" data-i18n="common.cancel"></button>
+            </div>
+          </form>
+
+          <div id="mfa-codes-box" class="stack-sm hidden">
+            <p class="text-xs" data-i18n="mfa.codesIntro"></p>
+            <ul id="mfa-codes" class="mfa-codes"></ul>
+            <div class="flex-wrap gap-2">
+              <button type="button" id="mfa-codes-download" class="btn btn-secondary" data-i18n="mfa.download"></button>
+              <button type="button" id="mfa-codes-done" class="btn btn-primary" data-i18n="mfa.codesSaved"></button>
+            </div>
+          </div>
+
+          <form id="mfa-manage-form" class="stack-sm hidden">
+            <input type="password" id="mfa-manage-password" data-i18n-placeholder="tools.currentPassword" autocomplete="current-password" required />
+            <input type="text" id="mfa-manage-code" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="20" data-i18n-placeholder="mfa.codePlaceholder" required />
+            <div class="flex-wrap gap-2">
+              <button type="submit" id="mfa-renew-btn" class="btn btn-secondary" data-mfa-action="renew" data-i18n="mfa.renewCodes"></button>
+              <button type="submit" id="mfa-disable-btn" class="btn btn-danger" data-mfa-action="disable" data-i18n="mfa.disable"></button>
+            </div>
+          </form>
+        </div>
+
+        <div id="sessions-box" class="panel-box stack-sm">
+          <h3 class="title-sm" data-i18n="tools.sessions"></h3>
+          <div id="sessions-msg" class="text-xs"></div>
+          <div id="oidc-link-box" class="stack-sm hidden">
+            <p class="text-xs text-muted" id="oidc-link-sub"></p>
+            <a id="oidc-link-btn" class="btn btn-secondary" href="/api/auth/oidc/login?link=1"></a>
+          </div>
+          <p class="text-xs text-muted" data-i18n="tools.sessionsSub"></p>
+          <button type="button" id="logout-all-btn" class="btn btn-secondary" data-i18n="tools.logoutAll"></button>
+          </div>
+
+        <!-- Delete data / delete account (#41) -->
+        <div id="danger-zone" class="panel-box stack-sm">
+          <h3 class="title-sm text-error" data-i18n="deletion.heading"></h3>
+          <p class="text-xs text-muted" data-i18n="deletion.headingSub"></p>
+          <div class="flex-wrap gap-2">
+            <button type="button" id="delete-data-btn" class="btn btn-danger" data-i18n="deletion.deleteData"></button>
+            <button type="button" id="delete-account-btn" class="btn btn-danger" data-i18n="deletion.deleteAccount"></button>
+          </div>
+          <form id="delete-confirm-form" class="stack-sm hidden">
+            <p id="delete-confirm-text" class="text-xs"></p>
+            <div id="delete-confirm-msg" class="text-xs"></div>
+            <label class="stack-xs">
+              <span id="delete-confirm-username-label" class="text-xs"></span>
+              <input type="text" id="delete-confirm-username" required autocomplete="off" autocapitalize="off" spellcheck="false" />
+            </label>
+            <input type="password" id="delete-confirm-password" data-i18n-placeholder="tools.currentPassword" autocomplete="current-password" />
+            <div class="flex-wrap gap-2">
+              <button type="submit" id="delete-confirm-submit" class="btn btn-danger"></button>
+              <button type="button" id="delete-confirm-cancel" class="btn btn-secondary" data-i18n="common.cancel"></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add holding / account modal -->
+  <div id="create-modal" class="modal-backdrop hidden">
+    <div class="modal-card card modal-sm">
+      <div class="modal-header">
+        <h2 class="title-md" id="create-modal-title"></h2>
+        <button type="button" class="btn btn-icon" data-close-modal="create-modal" data-i18n-aria-label="common.close">✕</button>
+      </div>
+      <form id="create-form" class="modal-body stack-sm"></form>
+    </div>
+  </div>
+
+  <!-- Brokers modal (opened from the holdings table or the holding form) -->
+  <div id="brokers-modal" class="modal-backdrop hidden">
+    <div class="modal-card card modal-sm">
+      <div class="modal-header">
+        <h2 class="title-md" data-i18n="brokers.title"></h2>
+        <button type="button" class="btn btn-icon" data-close-modal="brokers-modal" data-i18n-aria-label="common.close">✕</button>
+      </div>
+      <div id="brokers-body" class="modal-body stack-sm"></div>
+    </div>
+  </div>
+
+  <!-- Asset classes modal (#74): opened from the overview or the account and holding forms -->
+  <div id="asset-classes-modal" class="modal-backdrop hidden">
+    <div class="modal-card card modal-sm">
+      <div class="modal-header">
+        <h2 class="title-md" data-i18n="assetClassManager.title"></h2>
+        <button type="button" class="btn btn-icon" data-close-modal="asset-classes-modal" data-i18n-aria-label="common.close">✕</button>
+      </div>
+      <div id="asset-classes-body" class="modal-body stack-sm"></div>
+    </div>
+  </div>
+
+  <!-- Broker CSV import (#11): preview and holding assignment -->
+  <div id="csv-import-modal" class="modal-backdrop hidden">
+    <div class="modal-card card">
+      <div class="modal-header">
+        <div>
+          <h2 class="title-md" data-i18n="csvImport.title"></h2>
+          <p class="text-xs text-muted" id="csv-import-subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-icon" data-close-modal="csv-import-modal" data-i18n-aria-label="common.close">✕</button>
+      </div>
+      <div id="csv-import-body" class="modal-body stack-sm"></div>
+      <div class="modal-footer">
+        <span id="csv-import-error" class="text-xs text-error"></span>
+        <button type="button" id="csv-import-btn" class="btn btn-primary" data-i18n="csvImport.import"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ETF look-through (#54): import a fund's holdings data -->
+  <div id="lookthrough-modal" class="modal-backdrop hidden">
+    <div class="modal-card card">
+      <div class="modal-header">
+        <div>
+          <h2 class="title-md" data-i18n="lookthrough.importTitle"></h2>
+          <p class="text-xs text-muted" id="lookthrough-subtitle"></p>
+        </div>
+        <button type="button" class="btn btn-icon" data-close-modal="lookthrough-modal" data-i18n-aria-label="common.close">✕</button>
+      </div>
+      <div id="lookthrough-body" class="modal-body stack-sm"></div>
+      <div class="modal-footer">
+        <span id="lookthrough-error" class="text-xs text-error"></span>
+        <button type="button" id="lookthrough-import-btn" class="btn btn-primary" data-i18n="lookthrough.save"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transactions of one holding (#11) -->
+  <div id="transactions-modal" class="modal-backdrop hidden">
+    <div class="modal-card card">
+      <div class="modal-header">
+        <h2 class="title-md" id="transactions-title"></h2>
+        <button type="button" class="btn btn-icon" data-close-modal="transactions-modal" data-i18n-aria-label="common.close">✕</button>
+      </div>
+      <div id="transactions-body" class="modal-body stack-sm"></div>
+    </div>
+  </div>
+
+  <div id="global-tooltip" class="chart-tooltip hidden"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

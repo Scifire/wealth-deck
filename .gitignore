@@ -1,0 +1,12 @@
+node_modules/
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+coverage/
+.DS_Store
+
+# Broker exports contain personal data (#11)
+Ordermanager_*.csv
+Depotumsaetze_*.csv

@@ -1,0 +1,66 @@
+services:
+  wealth-deck:
+    # Pin a release (e.g. :0.0.1) instead of :latest to control upgrades
+    image: ghcr.io/scifire/wealth-deck:latest
+    container_name: wealth-deck
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+      - DB_PATH=/data/wealth-deck.db
+      - DOMAIN=${DOMAIN:-localhost}
+      - SESSION_SECRET=${SESSION_SECRET:?set SESSION_SECRET in .env (openssl rand -hex 32)}
+      # Master key for the stored portfolio data. Back it up separately from ./data!
+      - DATA_ENCRYPTION_KEY=${DATA_ENCRYPTION_KEY:?set DATA_ENCRYPTION_KEY in .env (openssl rand -base64 32)}
+      - ALLOW_REGISTRATION=${ALLOW_REGISTRATION:-false}
+      # Optional: credentials of the admin created on first start (otherwise generated and printed to the log)
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-}
+      - TRUST_PROXY=1
+      - ALLOW_HTTP=${ALLOW_HTTP:-false}
+      # Optional single sign-on (PocketID or another OIDC provider), see docs/oidc.md
+      - OIDC_ISSUER_URL=${OIDC_ISSUER_URL:-}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET:-}
+      - OIDC_REDIRECT_URI=${OIDC_REDIRECT_URI:-}
+      - OIDC_SCOPES=${OIDC_SCOPES:-}
+      - OIDC_PROVIDER_NAME=${OIDC_PROVIDER_NAME:-}
+      - OIDC_AUTO_REGISTER=${OIDC_AUTO_REGISTER:-}
+      - OIDC_ADMIN_GROUP=${OIDC_ADMIN_GROUP:-}
+      - OIDC_LINK_BY_EMAIL=${OIDC_LINK_BY_EMAIL:-}
+      - LOCAL_LOGIN=${LOCAL_LOGIN:-true}
+      # Logging, see docs/logging.md: debug | info | warn | error, text | json
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - LOG_FORMAT=${LOG_FORMAT:-text}
+      # Nightly backup, see docs/backup.md. Backups do not contain DATA_ENCRYPTION_KEY.
+      - BACKUP_ENABLED=${BACKUP_ENABLED:-true}
+      - BACKUP_DIR=/backups
+      - BACKUP_TIME=${BACKUP_TIME:-03:15}
+      - BACKUP_RETENTION_DAYS=${BACKUP_RETENTION_DAYS:-7}
+      # Time zone for BACKUP_TIME
+      - TZ=${TZ:-Europe/Berlin}
+    # Rotate the container log (docker logs) so it cannot fill the disk
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    volumes:
+      - ../data:/data
+      # Backups: by default next to the data folder; better on another disk (BACKUP_HOST_DIR)
+      - ${BACKUP_HOST_DIR:-../backups}:/backups
+    networks:
+      - default
+      - traefik
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-traefik}
+      - traefik.http.routers.wealth-deck.rule=Host(`${DOMAIN:-wealth.example.com}`)
+      - traefik.http.routers.wealth-deck.entrypoints=websecure
+      - traefik.http.routers.wealth-deck.tls=true
+      - traefik.http.routers.wealth-deck.tls.certresolver=${TRAEFIK_CERT_RESOLVER:-letsencrypt}
+      - traefik.http.services.wealth-deck.loadbalancer.server.port=3000
+
+networks:
+  traefik:
+    external: true
