@@ -717,7 +717,7 @@ function renderOverviewView() {
           </tbody>
           <tfoot>
             <tr>
-              <td class="sticky-col">${t('common.total')}</td><td></td><td></td>
+              <td class="sticky-col">${t('common.total')}</td>
               <td class="num tabular-nums">${latest.total > 0 ? fmtPct(1, false) : '—'}</td>
               <td class="num tabular-nums ${valClass(latest.growthTotal)}">${prevClasses ? signed(latest.growthTotal) : '—'}</td>
               ${classColumns.map(b => `<td class="num tabular-nums">${fmtEUR(b.total)}</td>`).join('')}
