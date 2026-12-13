@@ -4,6 +4,12 @@ All notable changes to Wealth Deck are listed here. Versions follow [Semantic Ve
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-12-13
+
+### Fixed
+- Values and shares in the donut legends stay aligned when asset class or holding names wrap onto several lines.
+- The totals row of the asset class table lines up with its header columns again.
+
 ## [0.0.1] - 2026-12-02
 
 First public release. Wealth Deck is a self-hosted, multi-user tracker for bank accounts, savings and share portfolios, with monthly values, taxes, distributions and performance.
@@ -47,5 +53,6 @@ First public release. Wealth Deck is a self-hosted, multi-user tracker for bank 
 - Documentation: installation (with Traefik), configuration reference, user guide, backup and restore, security, OIDC, logging, releases and development.
 - Licensed under the GNU Affero General Public License v3.0 or later.
 
-[Unreleased]: https://github.com/Scifire/wealth-deck/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/Scifire/wealth-deck/compare/v0.0.2...HEAD
+[0.0.2]: https://github.com/Scifire/wealth-deck/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/Scifire/wealth-deck/releases/tag/v0.0.1
