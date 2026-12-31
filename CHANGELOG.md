@@ -7,6 +7,9 @@ All notable changes to Wealth Deck are listed here. Versions follow [Semantic Ve
 ### Fixed
 - Net Worth (charts, tables and asset classes) takes the value of a broker-linked account from its holdings, also for earlier years, so it matches the Holdings tab (#9).
 
+### Changed
+- Dependencies updated, among them helmet 9 and openid-client 6.9.1.
+
 ## [0.0.2] - 2026-12-13
 
 ### Fixed
