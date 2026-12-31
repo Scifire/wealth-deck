@@ -3,7 +3,7 @@
  * (portfolio.assetClasses); accounts and holdings refer to one by id.
  */
 
-import { getHoldingValueAt } from './calculations.js';
+import { depotPositionsAt, holdingsByLinkedAccount } from './calculations.js';
 
 /** Key of the bucket for accounts (and depot holdings) without an asset class. */
 export const UNASSIGNED = 'none';
@@ -33,9 +33,8 @@ export function assetClassColorAt(index) {
  * Net worth per asset class and year, for the years with data in `accountStats`
  * (from computeAccountStats). The totals equal the net worth: an account counts
  * with its balance in its asset class. An account linked to a broker (a depot) is
- * split in proportion to the values of its holdings at that account's month; a
- * holding without an asset class counts with the account's class. Archived
- * holdings count only in years they have a value in.
+ * split by its holdings at that account's month (see depotPositionsAt); a
+ * holding without an asset class counts with the account's class.
  *
  * Returns [{ year, month, total, values: { [classId | UNASSIGNED]: number } }].
  */
@@ -43,12 +42,7 @@ export function computeAssetClassBreakdown(portfolio, accountStats) {
   const classIds = new Set((portfolio.assetClasses || []).map(c => c.id));
   const classKey = (id) => (id != null && classIds.has(id) ? id : UNASSIGNED);
 
-  const holdingsByAccount = new Map();
-  for (const broker of portfolio.brokers || []) {
-    if (broker.accountId == null) continue;
-    const holdings = (portfolio.holdings || []).filter(h => String(h.broker).toLowerCase() === broker.name.toLowerCase());
-    holdingsByAccount.set(broker.accountId, [...(holdingsByAccount.get(broker.accountId) || []), ...holdings]);
-  }
+  const holdingsByAccount = holdingsByLinkedAccount(portfolio);
 
   return accountStats.summary.filter(s => s.hasData).map(({ year, month, total }) => {
     const values = { [UNASSIGNED]: 0 };
@@ -63,12 +57,12 @@ export function computeAssetClassBreakdown(portfolio, accountStats) {
 
       const parts = new Map();
       let partsTotal = 0;
-      for (const h of holdingsByAccount.get(acc.id) || []) {
-        const at = getHoldingValueAt(portfolio, String(h.id), valueYear, valueMonth);
-        if (!at || !(at.value > 0) || (!h.active && at.year !== valueYear)) continue;
+      const holdings = holdingsByAccount.get(acc.id) || [];
+      for (const { holding: h, value } of depotPositionsAt(portfolio, holdings, valueYear, valueMonth, accountStats.now)) {
+        if (!(value > 0)) continue;
         const key = h.assetClassId != null && classIds.has(h.assetClassId) ? h.assetClassId : ownKey;
-        parts.set(key, (parts.get(key) || 0) + at.value);
-        partsTotal += at.value;
+        parts.set(key, (parts.get(key) || 0) + value);
+        partsTotal += value;
       }
 
       if (partsTotal > 0) {
