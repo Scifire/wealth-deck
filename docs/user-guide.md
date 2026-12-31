@@ -79,7 +79,7 @@ The asset classes are your own list. A new portfolio starts with Cash, ETF, Stoc
 
 Pick the asset class of each account in the account form. Nothing is assigned automatically: accounts without a class are listed as *Not assigned* until you choose one.
 
-An account linked to a broker (a depot, marked with `*` in the asset class column) is split by its holdings: a holding counts with its own asset class if it has one (holding form → *Asset class*), else with the class of the depot account. So a single stock in an ETF depot only needs its own class. The split uses the holding values of the account's month and is scaled to the account balance, so the asset classes always add up to the net worth. Sold (archived) holdings count only in years they still have a value in.
+An account linked to a broker (a depot, marked with `*` in the asset class column) is split by its holdings: a holding counts with its own asset class if it has one (holding form → *Asset class*), else with the class of the depot account. So a single stock in an ETF depot only needs its own class. The split uses the holding values of the account's month so the asset classes always add up to the net worth. Sold (archived) holdings count only in past years, if they have a value in that month.
 
 ## Holdings
 
@@ -110,7 +110,7 @@ A holding without any recorded value yet shows "No value yet" and is not counted
 
 ## Brokers
 
-Open *Manage brokers* on the Holdings tab or in the holding form. A broker has a name and optionally a **linked account**. When you record a month, the linked account's balance for that month is set to the total of the broker's holdings. That way the brokerage account in Net Worth and the Holdings tab always agree.
+Open *Manage brokers* on the Holdings tab or in the holding form. A broker has a name and optionally a **linked account**. When you record a month, the linked account's balance for that month is set to the total of the broker's holdings. Net Worth always uses the holdings' values, also for earlier years, so the brokerage account and the Holdings tab agree. A balance stored on the account itself only counts for years in which none of the broker's holdings has a value.
 
 A broker that is still used by holdings cannot be deleted.
 

@@ -46,6 +46,62 @@ export function fmtPct(ratio, showSign = true) {
   }).format(ratio);
 }
 
+/** Holdings per broker-linked account: Map(accountId -> holdings). */
+export function holdingsByLinkedAccount(portfolio) {
+  const map = new Map();
+  for (const broker of portfolio.brokers || []) {
+    if (broker.accountId == null) continue;
+    const name = String(broker.name).toLowerCase();
+    const holdings = (portfolio.holdings || []).filter(h => String(h.broker).toLowerCase() === name);
+    map.set(broker.accountId, [...(map.get(broker.accountId) || []), ...holdings]);
+  }
+  return map;
+}
+
+/**
+ * The holdings that make up a depot at a month, with their values. A holding
+ * without a value in that month counts with its latest earlier one. Archived
+ * holdings count only in past years, with a value recorded in that very month
+ * (as in the Holdings tab).
+ */
+export function depotPositionsAt(portfolio, holdings, year, month, now = new Date()) {
+  const positions = [];
+  for (const holding of holdings) {
+    const at = getHoldingValueAt(portfolio, String(holding.id), year, month);
+    if (!at) continue;
+    const recorded = at.year === year && at.month === month;
+    if (holding.active === false && (!recorded || year >= now.getFullYear())) continue;
+    positions.push({ holding, value: at.value });
+  }
+  return positions;
+}
+
+/**
+ * A broker-linked account takes its value from its holdings in every year they
+ * have values in (#9). The stored balance only counts for years without any.
+ */
+function withDepotValues(portfolio, now) {
+  const linked = holdingsByLinkedAccount(portfolio);
+  return (portfolio.accounts || []).map((acc) => {
+    const holdings = linked.get(acc.id);
+    if (!holdings) return acc;
+    const values = { ...acc.values };
+    const valueMonths = { ...acc.valueMonths };
+    for (const year of (portfolio.years || [])) {
+      const months = holdings.flatMap((h) => {
+        const slot = portfolio.monthly?.[year]?.[String(h.id)];
+        return (slot?.values || []).map((v, m) => (v != null ? m : -1));
+      });
+      const month = Math.max(-1, ...months);
+      if (month < 0) continue;
+      const total = depotPositionsAt(portfolio, holdings, year, month, now).reduce((s, p) => s + p.value, 0);
+      values[year] = Math.round(total * 100) / 100;
+      valueMonths[year] = month;
+    }
+    return { ...acc, values, valueMonths };
+  });
+}
+
 /**
  * Compute annual net worth stats across all configured years.
  * Each account counts with its latest recorded month of a year (December for
@@ -63,7 +119,7 @@ export function computeAccountStats(portfolio, now = new Date()) {
   const runningYear = now.getFullYear();
   const isSet = (v) => v != null && v !== '';
 
-  const accounts = (portfolio.accounts || []).map((acc) => {
+  const accounts = withDepotValues(portfolio, now).map((acc) => {
     const effectiveValues = {};
     const carriedFrom = {};
     for (const y of years) {
@@ -132,7 +188,7 @@ export function computeAccountStats(portfolio, now = new Date()) {
     prev = cur;
   }
 
-  return { accounts, summary };
+  return { accounts, summary, now };
 }
 
 export function getLastValueOfYear(portfolio, year, holdingKey) {

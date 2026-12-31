@@ -124,13 +124,14 @@ describe('computeAssetClassBreakdown', () => {
     expect(sum).toBeCloseTo(row.total, 6);
   });
 
-  it('scales the holdings to the account balance when they are out of sync', () => {
+  it('follows the holdings when the stored balance is out of sync', () => {
     const { doc, depot } = portfolioWithDepot();
     store.updateAccount(doc, depot, { year: 2025, month: 11, value: 3000 });
     const [row] = breakdown(doc);
-    expect(row.values[classId(doc, 'ETF')]).toBeCloseTo(1500, 6);
-    expect(row.values[classId(doc, 'Aktien')]).toBeCloseTo(500, 6);
-    expect(row.values[classId(doc, 'Anleihen')]).toBeCloseTo(1000, 6);
+    expect(row.values[classId(doc, 'ETF')]).toBeCloseTo(3000, 6);
+    expect(row.values[classId(doc, 'Aktien')]).toBeCloseTo(1000, 6);
+    expect(row.values[classId(doc, 'Anleihen')]).toBeCloseTo(2000, 6);
+    expect(row.total).toBe(7500);
   });
 
   it('uses the account class for a linked account without holding values', () => {
