@@ -1,6 +1,6 @@
 {
   "name": "wealth-deck",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "Self-hosted multi-user net worth and ETF portfolio tracker",
   "license": "AGPL-3.0-or-later",
   "type": "module",

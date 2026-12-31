@@ -4,6 +4,8 @@ All notable changes to Wealth Deck are listed here. Versions follow [Semantic Ve
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-31
+
 ### Fixed
 - Net Worth (charts, tables and asset classes) takes the value of a broker-linked account from its holdings, also for earlier years, so it matches the Holdings tab (#9).
 
@@ -59,6 +61,7 @@ First public release. Wealth Deck is a self-hosted, multi-user tracker for bank 
 - Documentation: installation (with Traefik), configuration reference, user guide, backup and restore, security, OIDC, logging, releases and development.
 - Licensed under the GNU Affero General Public License v3.0 or later.
 
-[Unreleased]: https://github.com/Scifire/wealth-deck/compare/v0.0.2...HEAD
+[Unreleased]: https://github.com/Scifire/wealth-deck/compare/v0.0.3...HEAD
+[0.0.3]: https://github.com/Scifire/wealth-deck/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/Scifire/wealth-deck/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/Scifire/wealth-deck/releases/tag/v0.0.1
